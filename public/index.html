@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+
+    <!--css-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--google font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--font awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-cloud-sun"></i>
+                <span>Weather</span>
+            </div>
+            <nav>
+                <a href="#" class="active">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Ana sayfa</span>
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Saatlik</span>
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>7 Günlük</span>
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Harita</span>
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-newspaper"></i>
+                    <span>Haberler</span>
+                </a>
+                <a href="#">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main>
+            <header>
+                <div>
+                    <h1>Anlık hava durumu</h1>
+                    <p>Güncel hava durumu bilgileri</p>
+                </div>
+
+                <div class="search-box">
+                    <input id="cityInput" type="text" placeholder="Şehir ara...">
+                    <button id="searchBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section class="current-weather">
+                <div class="weather-card">
+                    <div class="weather-top">
+                        <div>
+                            <h2 id="cityName">--</h2>
+                            <p id="currentDate">--</p>
+                        </div>
+                        <div class="weather-icon">
+                            <img id="icon" src="" alt="weather icon">
+                        </div>
+                    </div>
+                    <div class="temperature">
+                        <h1 id="temperature">--°</h1>
+                        <p id="description">--</p>
+                    </div>
+                </div>
+
+                <div class="weather-info">
+                    <div class="info-card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <h4>Nem</h4>
+                        <span id="humidity">--%</span>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-wind"></i>
+                        <h4>Rüzgar</h4>
+                        <span id="wind">--</span>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <h4>Basınç</h4>
+                        <span id="pressure">--</span>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-eye"></i>
+                        <h4>Görüş</h4>
+                        <span id="visibility">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hourly-section">
+                <h2>Saatlik tahmin</h2>
+                <div id="hourlyForecast" class="hourly-container"></div>
+            </section>
+
+            <section class="weekly-section">
+                <h2>7 Günlük tahmin</h2>
+                <div id="weeklyForecast" class="weekly-container"></div>
+            </section>
+
+            <section class="extra-section">
+                <div class="extra-card">
+                    <h3><i class="fa-solid fa-temperature-half"></i> Hissedilen</h3>
+                    <h1 id="feelsLike">--°</h1>
+                </div>
+                <div class="extra-card">
+                    <h3><i class="fa-solid fa-sun"></i> Gün Doğumu</h3>
+                    <h1 id="sunrise">--:--</h1>
+                </div>
+                <div class="extra-card">
+                    <h3><i class="fa-solid fa-moon"></i> Gün Batımı</h3>
+                    <h1 id="sunset">--:--</h1>
+                </div>
+                <div class="extra-card">
+                    <h3><i class="fa-solid fa-cloud-rain"></i> Bulutluluk</h3>
+                    <h1 id="rainchance">--%</h1>
+                </div>
+            </section>
+
+            <!--hava kalitesi-->
+            <section class="air-quality">
+                <div class="air-card">
+                    <h2><i class="fa-solid fa-wind"></i> Hava kalitesi</h2>
+                    <div class="air-grid">
+                        <div>
+                            <p>PM2.5</p>
+                            <h3 id="pm25">--</h3>
+                        </div>
+                        <div>
+                            <p>PM10</p>
+                            <h3 id="pm10">--</h3>
+                        </div>
+                        <div>
+                            <p>UV</p>
+                            <h3 id="uvindex">--</h3>
+                        </div>
+                        <div>
+                            <p>AQI</p>
+                            <h3 id="aqi">--</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="loading" class="loading hidden">
+                <div class="loader"></div>
+                <p>Hava durumu yükleniyor...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
